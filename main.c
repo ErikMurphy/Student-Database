@@ -21,11 +21,13 @@ int main()
 	"   enter new student data (1)\n"
 	"   read saved records (2)\n"
 	"> ");
+	fflush(stdout);
 	scanf("%d",&action);
 
 switch (action) {
 case 1:
 	printf("Please give a number of students you want to enter > ");
+	fflush(stdout);
 	scanf("%d", &count);
 
 	s = (struct student *)malloc(sizeof(struct student) * count);
@@ -38,6 +40,7 @@ case 1:
 	data_show(s, count);
 
 	printf("press 1 if you want to save to file > ");
+	fflush(stdout);
 	scanf("%d", &action);
 	if (action == 1)
 		err = data_save(file, s, count);
